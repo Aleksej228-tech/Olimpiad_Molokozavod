@@ -1,0 +1,19 @@
+<Window x:Class="Molokozavod.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Молокозавод 21 — партии продукции" Width="1180" Height="720" MinWidth="900" MinHeight="500" WindowStartupLocation="CenterScreen">
+  <DockPanel Margin="16">
+    <StackPanel DockPanel.Dock="Top">
+      <TextBlock Text="Молокозавод 21" FontSize="28" FontWeight="Bold" Foreground="#173B57"/>
+      <TextBlock Text="Управление произведёнными партиями и сроками годности" Foreground="#526879" Margin="0,4,0,14"/>
+      <Border Background="#EAF2F6" Padding="8" CornerRadius="4"><TextBlock Text="{Binding Message}"/></Border>
+      <StackPanel Orientation="Horizontal" Margin="0,10,0,6">
+        <TextBlock Text="Статус:" VerticalAlignment="Center" Margin="4"/><ComboBox Width="170" ItemsSource="{Binding StatusFilters}" SelectedItem="{Binding SelectedStatus}"/>
+        <TextBlock Text="Срок годности:" VerticalAlignment="Center" Margin="14,4,4,4"/><ComboBox Width="150" ItemsSource="{Binding AgeFilters}" SelectedItem="{Binding SelectedAge}"/>
+        <Button Content="Обновить" Command="{Binding RefreshCommand}"/><Button Content="Добавить партию" Command="{Binding AddBatchCommand}" Background="#1C7899" Foreground="White"/>
+      </StackPanel>
+    </StackPanel>
+    <DataGrid ItemsSource="{Binding Batches}" SelectedItem="{Binding SelectedBatch}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" GridLinesVisibility="Horizontal" AlternatingRowBackground="#F5F8FA" Margin="0,4,0,0">
+      <DataGrid.RowStyle><Style TargetType="DataGridRow"><Style.Triggers><DataTrigger Binding="{Binding StatusName}" Value="На утилизации"><Setter Property="Background" Value="#FFD9D9"/></DataTrigger><DataTrigger Binding="{Binding StatusName}" Value="На переработке"><Setter Property="Background" Value="#FFF0C2"/></DataTrigger></Style.Triggers></Style></DataGrid.RowStyle>
+      <DataGrid.Columns><DataGridTextColumn Header="№" Binding="{Binding Id}" Width="55"/><DataGridTextColumn Header="Продукт" Binding="{Binding ProductName}" Width="*"/><DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="145"/><DataGridTextColumn Header="Производство" Binding="{Binding ProductionDateTime, StringFormat=dd.MM.yyyy HH:mm}" Width="145"/><DataGridTextColumn Header="Сырьё, л" Binding="{Binding RawQuantity, StringFormat=N2}" Width="90"/><DataGridTextColumn Header="Объём, л" Binding="{Binding Volume, StringFormat=N2}" Width="90"/><DataGridTextColumn Header="Срок, ч" Binding="{Binding ShelfLifeHours}" Width="70"/></DataGrid.Columns>
+    </DataGrid>
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0"><TextBlock Text="Действие для выбранной партии:" VerticalAlignment="Center"/><Button Content="Перевести в следующий допустимый статус" Command="{Binding ChangeStatusCommand}"/></StackPanel>
+  </DockPanel>
+</Window>
